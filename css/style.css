@@ -1,0 +1,80 @@
+/* ==========================================================
+   Mission Happy Town – base styles, tokens, layout.
+   Header system follows the Ulipsu sample project
+   (Garden Shape Designer): 1280 x 720 stage, 64px top bar.
+   No footer bar: game actions float inside the workspace.
+   ========================================================== */
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:700;font-display:swap;src:url("../Assets/Fonts/baloo-2-700.woff2") format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:400;font-display:swap;src:url("../Assets/Fonts/nunito-400.woff2") format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url("../Assets/Fonts/nunito-700.woff2") format("woff2")}
+
+:root{
+  --brand:#410099; --brand-600:#33007a; --brand-100:#ece4f8; --brand-50:#f6f2fc;
+  --accent:#f6a800; --accent-600:#d98f00; --accent-100:#fff1cf;
+  --ink:#231f20; --ink-2:#4a4550; --muted:#6b6b6b; --line:#ddd6e8;
+  --surface:#ffffff; --bg:#efeaf7;
+  --ok:#1f9d55; --ok-100:#dcf5e6;
+  /* zone colours (milestones) */
+  --z1:#1f9d8b; --z1-100:#dff6f2; --z1-600:#127566;
+  --z2:#e0603a; --z2-100:#fde8e0; --z2-600:#b04322;
+  --z3:#8a3fc4; --z3-100:#f1e6fb; --z3-600:#6a2a9c;
+  --zone:var(--brand); --zone-100:var(--brand-100); --zone-600:var(--brand-600);
+
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(35,31,32,.08),0 2px 6px rgba(65,0,153,.06);
+  --sh-2:0 4px 14px rgba(65,0,153,.12);
+  --sh-3:0 10px 30px rgba(65,0,153,.18);
+  --fs-hero:72px; --fs-display:44px; --fs-h1:32px; --fs-h2:26px; --fs-h3:20px; --fs-lead:18px; --fs-body:16px; --fs-small:14px; --fs-caption:12px;
+  --font-head:"Baloo 2","Nunito",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --app-w:1280px; --app-h:720px; --top-h:64px;
+}
+#app[data-zone="1"]{--zone:var(--z1);--zone-100:var(--z1-100);--zone-600:var(--z1-600)}
+#app[data-zone="2"]{--zone:var(--z2);--zone-100:var(--z2-100);--zone-600:var(--z2-600)}
+#app[data-zone="3"]{--zone:var(--z3);--zone-100:var(--z3-100);--zone-600:var(--z3-600)}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a1260;font-family:var(--font-body);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 30% 20%,#5a23b0 0%,#2a1260 70%)}
+button{font:inherit;color:inherit}
+p{margin:0}
+svg{display:block}
+img{user-select:none;-webkit-user-drag:none}
+[hidden]{display:none !important}
+
+/* fixed 16:9 stage, scaled by core.js */
+#viewport{position:fixed;inset:0}
+#app{position:absolute;left:50%;top:50%;width:var(--app-w);height:var(--app-h);transform-origin:0 0;display:grid;grid-template-rows:var(--top-h) 1fr;background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 24px;background:var(--surface);border-bottom:2px solid var(--line);gap:16px;position:relative;z-index:90}
+.topbar__title{margin:0;font-family:var(--font-head);font-size:var(--fs-h2);line-height:1.55;padding-top:2px;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.topbar__kicker{order:-1;font-family:var(--font-body);font-weight:700;font-size:var(--fs-small);color:#fff;background:var(--zone);padding:3px 12px;border-radius:var(--r-pill);letter-spacing:.03em}
+.topbar__kicker:empty{display:none}
+.topbar__tools{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.topbar__divider{width:2px;height:34px;background:var(--line);margin:0 4px}
+.topbar__logo{height:40px;width:auto;display:block}
+
+/* workspace */
+.workspace{position:relative;display:flex;flex-direction:column;padding:10px 16px 8px;min-height:0;outline:none}
+.task-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:46px;padding:0 4px 6px;flex-shrink:0}
+.task-bar__text{min-width:0;font-size:var(--fs-body);line-height:1.2;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.task-bar__text::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-100);flex-shrink:0}
+.task-bar__text:empty::before{display:none}
+.task-bar__text.is-new{animation:guideFlash 1s ease}
+.stage-host{position:relative;flex:1;min-height:0;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
+.stage{position:absolute;inset:0;display:flex}
+.workspace.is-full{padding:0}
+.workspace.is-full .task-bar{display:none}
+.workspace.is-full .stage-host{border-radius:0;box-shadow:none}
+
+/* floating game actions (the sample footer bar is not used) */
+.actions{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:40}
+.actions .btn{pointer-events:auto;min-width:170px}
+.actions .btn[hidden]{display:none}
+.actions #btnNext{margin-left:auto;min-width:230px;min-height:54px;font-size:var(--fs-h3);box-shadow:0 4px 0 var(--brand-600),0 8px 22px rgba(35,0,90,.35)}
+.workspace:not(.is-full){padding-bottom:78px}
+.workspace.is-full .actions{bottom:18px;right:22px;left:22px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

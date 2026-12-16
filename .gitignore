@@ -1,0 +1,3 @@
+# Master voice recording: the game plays the clips in Assets/Audio/VO instead
+*.wav
+__pycache__/

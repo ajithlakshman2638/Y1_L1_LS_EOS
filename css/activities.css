@@ -1,0 +1,172 @@
+/* ==========================================================
+   activities.css - the 18 activities of One Good School Day
+   and the extra story screens.
+   ========================================================== */
+
+/* ---------- shared pieces ---------- */
+small{font-size:var(--fs-small);font-weight:700;color:var(--muted)}
+.talk__face{width:84px;height:92px;object-fit:cover;object-position:50% 0;border-radius:18px}
+.talk__ask{font-size:var(--fs-h3)}
+.saved{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:20;display:flex;align-items:center;gap:10px;background:var(--brand);color:#fff;font-family:var(--font-head);font-size:var(--fs-h2);padding:10px 30px;border-radius:var(--r-pill);box-shadow:var(--sh-3);white-space:nowrap;animation:savedIn .4s .5s var(--ease) both}
+.saved .ico{width:30px;height:30px;color:#ffd23f}
+.ico .fill{fill:currentColor;stroke:none}
+@keyframes savedIn{from{opacity:0;transform:translate(-50%,-30%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%)}}
+.is-locked{pointer-events:none}
+
+.act{flex-direction:row;gap:14px}
+.stage-l{width:236px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.photo{margin:0;background:#fff;padding:8px 8px 6px;border-radius:12px;box-shadow:var(--sh-2);transform:rotate(-1.5deg)}
+.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.photo figcaption{font-family:var(--font-head);font-size:var(--fs-body);color:var(--brand);text-align:center;line-height:1.4}
+
+/* ---------- place: spot + three picture pieces ---------- */
+.spot{width:270px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,.93);border:3px solid var(--zone);box-shadow:var(--sh-2);min-height:0}
+.spot__h{font-family:var(--font-head);font-size:var(--fs-h3);color:var(--zone-600);text-align:center;line-height:1.3}
+.spot__slot{flex:1;min-height:0;border:3px dashed var(--zone);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:rgba(255,255,255,.6)}
+.spot__slot em{font-style:normal;font-weight:700;color:var(--muted)}
+.spot.is-full .spot__slot{border-style:solid}
+.spot__got{display:flex;flex-direction:column;gap:6px;width:100%}
+.spot__got img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.spot__got span{font-weight:700;font-size:var(--fs-small);line-height:1.3}
+.pieces{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.piece{display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;border:3px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--line);cursor:grab;touch-action:none;text-align:center;transition:transform .15s var(--ease),border-color .2s,box-shadow .2s;min-width:0}
+.piece img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;pointer-events:none}
+.piece span{font-weight:700;font-size:var(--fs-body);line-height:1.28;min-height:3.9em;display:flex;align-items:center;justify-content:center}
+.piece:hover{transform:translateY(-4px);border-color:var(--zone)}
+.piece:focus-visible,.helper:focus-visible,.station:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.piece.is-picked{border-color:var(--zone);background:var(--zone-100);box-shadow:0 5px 0 var(--zone-600)}
+.piece.is-picked img{opacity:.4}
+.piece.is-armed{outline:4px solid var(--accent);transform:translateY(-5px)}
+.piece.is-dragging{opacity:.3}
+
+/* ---------- carry: helper object + three picture stations ---------- */
+.perch{flex:1;min-height:0;border-radius:18px;border:3px dashed var(--line);background:rgba(255,255,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+.helper{width:78px;height:78px;padding:0;border:0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:bob 2.4s ease-in-out infinite}
+.helper svg,.helper img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.helper--kid{width:90px;height:140px}
+.helper.is-armed{filter:drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 4px var(--accent))}
+.helper.is-dragging{opacity:.25}
+.drag-ghost.helper{box-shadow:none}
+.stations{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center}
+.station{position:relative;display:flex;flex-direction:column;gap:8px;padding:9px 9px 10px;border-radius:20px;background:#fff;border:3px solid var(--line);box-shadow:var(--sh-2);cursor:pointer;text-align:center;transition:transform .15s var(--ease),border-color .2s;min-width:0}
+.station:hover{transform:translateY(-4px);border-color:var(--zone)}
+.station.is-on{border-color:var(--zone);background:var(--zone-100);box-shadow:0 0 0 4px var(--zone)}
+.station__pic{display:block}
+.station__pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;pointer-events:none}
+.station p{font-weight:700;font-size:var(--fs-body);line-height:1.28;min-height:3.9em;display:flex;align-items:center;justify-content:center}
+.station__seat{position:absolute;right:-6px;top:-18px;width:78px;height:78px;border-radius:50%;pointer-events:none}
+.station.is-on .station__seat{pointer-events:auto}
+.station__seat .helper{animation:popIn .4s var(--ease)}
+/* the walking child stands on the corner of the card, mostly clear of the picture */
+.station__seat .helper--kid{width:60px;height:92px;margin:-34px 0 0 20px}
+
+/* ---------- skins: each task has its own look ---------- */
+/* 1 journal page with lines and rings */
+.act--journal .spot{border-color:#b58be0;background:repeating-linear-gradient(#fff 0 27px,#d9c8ef 27px 28px);border-left:16px solid #410099;border-radius:6px 20px 20px 6px}
+.act--journal .piece{border-radius:42px 42px 42px 8px}
+.act--journal .piece img{border-radius:34px 34px 34px 6px}
+/* 2 calm corners: arches */
+.act--corners .station{border-radius:70px 70px 18px 18px;padding-top:30px}
+/* 3 energy station */
+.act--energy .spot{background:#f1fff4;border-color:#1f9d55}
+.battery{display:flex;gap:4px;margin:0 auto;padding:4px;border:3px solid #231f20;border-radius:8px;position:relative}
+.battery::after{content:"";position:absolute;right:-9px;top:7px;width:6px;height:12px;background:#231f20;border-radius:0 3px 3px 0}
+.battery i{width:28px;height:18px;border-radius:3px;background:#e3e3e3}
+.battery.is-on i{background:#1f9d55;animation:popIn .4s var(--ease) both}
+.battery.is-on i:nth-child(2){animation-delay:.1s}.battery.is-on i:nth-child(3){animation-delay:.2s}.battery.is-on i:nth-child(4){animation-delay:.3s}
+.act--energy .piece{border-top:14px solid #1f9d55}
+/* 4 school bag */
+.act--bag .spot{background:linear-gradient(180deg,#ffb38f,#e0603a);border-color:#b04322;border-radius:110px 110px 28px 28px;padding-top:34px}
+.act--bag .spot__h{color:#fff}
+.act--bag .spot__slot{border-color:#fff;background:rgba(255,255,255,.88)}
+.act--bag .piece{border-radius:24px 24px 30px 30px;border-top-width:12px}
+/* 5 signposts */
+.act--signs .station{border-radius:14px;border-color:#a8743f;background:#fff6e6;margin-bottom:30px}
+.act--signs .station::after{content:"";position:absolute;left:50%;top:100%;width:18px;height:34px;margin-left:-9px;background:linear-gradient(90deg,#8a5a2b,#b98552)}
+/* 6 planner */
+.act--planner .spot{border-radius:12px;border-top:22px solid #410099;background:repeating-linear-gradient(90deg,#fff 0 39px,#ece4f8 39px 40px)}
+.act--planner .piece{border-radius:8px;border-left:14px solid var(--accent)}
+/* 7 team circle on grass */
+.act--circle .spot{width:300px;height:300px;align-self:center;border-radius:50%;background:radial-gradient(circle,#c9efb0,#79c45e);border:6px solid #fff;box-shadow:0 0 0 4px #4f9e3a,var(--sh-2);padding:28px 36px}
+.act--circle .spot__h{color:#1f4d12;font-size:var(--fs-body)}
+.act--circle .spot__got span{background:#fff;border-radius:8px;padding:2px 6px;font-size:var(--fs-caption)}
+/* 8 listening token: speech bubbles */
+.act--tokens .station{border-radius:34px;margin-bottom:22px}
+.act--tokens .station::after{content:"";position:absolute;left:38px;top:100%;border:14px solid transparent;border-top:20px solid #fff;border-bottom:0}
+.act--tokens .station.is-on::after{border-top-color:var(--zone)}
+/* 9 restart board: film strip */
+.act--restart .spot{background:#2c2440;border-color:#2c2440}
+.act--restart .spot__h{color:#fff}
+.act--restart .spot__slot{background:#fff}
+.act--restart .piece{position:relative;border:0;padding-top:18px;border-radius:8px;background:#2c2440;color:#fff;padding-left:8px;padding-right:8px;box-shadow:var(--sh-2)}
+.act--restart .piece img{border-radius:4px}
+.act--restart .piece::before{content:"";position:absolute;top:6px;left:6%;width:88%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 18px)}
+.act--restart .piece.is-picked{background:var(--zone-600)}
+/* 10 spotlight stage */
+.act--light .station{background:#2c2440;border-color:#2c2440;color:#fff}
+.act--light .station.is-on{background:#fff3b8;color:var(--ink);box-shadow:0 0 34px 8px #ffd23f;border-color:#f6a800}
+/* 11 playback strip with three moments */
+.act--timeline .stations{position:relative}
+.act--timeline .stations::before{content:"";position:absolute;left:0;right:0;top:18px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.act--timeline .station{margin-top:22px;border-radius:16px}
+.act--timeline .station::before{content:"";position:absolute;left:50%;top:-41px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:6px solid var(--brand)}
+.act--timeline .station__seat{right:auto;left:50%;margin-left:-39px;top:-76px}
+/* 12 pitch */
+.act--pitch .stations{background:repeating-linear-gradient(90deg,#86cc6b 0 70px,#79c05e 70px 140px);border-radius:22px;padding:14px;border:4px solid #fff;box-shadow:var(--sh-2)}
+/* 13 support space */
+.act--support .spot{background:linear-gradient(180deg,#fff0f4,#ffe0ea);border-color:#d8577f;border-radius:40px}
+.act--support .spot__h{color:#a83258}
+.act--support .piece{border-radius:28px}
+/* 14 comic panel with puzzle tiles */
+.act--comic .spot{border:6px solid #231f20;border-radius:6px;background:#fff8dc;box-shadow:8px 8px 0 #231f20}
+.act--comic .piece{border:4px solid #231f20;border-radius:6px;box-shadow:5px 5px 0 #231f20}
+/* 15 stepping stones */
+.act--stones .station{border-radius:46% 46% 42% 42% / 22% 22% 26% 26%;background:linear-gradient(180deg,#e9e6ee,#c9c3d6);border-color:#a59dba;padding:14px 16px 16px}
+.act--stones .station.is-on{background:var(--zone-100)}
+/* 16 treasure chests */
+.act--chests .station{border-radius:60px 60px 12px 12px;background:linear-gradient(180deg,#c98a45 0 38%,#f6c343 38% 41%,#a8682c 41%);border-color:#6e411a}
+.act--chests .station p{background:#fff8e6;border-radius:10px;padding:2px 8px}
+/* 17 cork job board */
+.act--board .stations{background:#c99a66;border:12px solid #8a5a2b;border-radius:14px;padding:14px}
+.act--board .station{border-radius:4px;transform:rotate(-1.5deg)}
+.act--board .station:nth-child(2){transform:rotate(1.2deg)}
+/* 18 finished poster with tape */
+.act--poster .spot{border:10px solid #fff;border-radius:4px;background:linear-gradient(135deg,#ffe3a3,#ffc2d4,#cbe3ff);box-shadow:var(--sh-3)}
+.act--poster .piece{border-radius:4px;position:relative}
+.act--poster .piece::after{content:"";position:absolute;left:50%;top:-10px;width:78px;height:20px;margin-left:-39px;background:rgba(246,168,0,.55);transform:rotate(-3deg)}
+
+.is-locked .spot__got,.is-locked .station.is-on{animation:swing 1s ease-in-out}
+@keyframes swing{0%,100%{transform:none}25%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
+
+/* ---------- story screens ---------- */
+.title-scr__char{height:470px}
+.title-scr__char--a{right:250px}.title-scr__char--b{right:30px}
+.dlg__char{height:540px}
+.zpin__chars img{object-position:50% 0}
+.ground{position:absolute;left:30px;right:300px;bottom:16px;display:flex;gap:18px}
+.ground__page{width:120px;height:120px;border-radius:14px;border:4px dashed rgba(255,255,255,.95);background:rgba(65,0,153,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:var(--fs-caption);text-align:center}
+.ground__page.is-on{border-style:solid;background:#fff;color:var(--brand);transform:rotate(-3deg);animation:badgeIn .6s var(--ease)}
+.cast{position:absolute;left:280px;right:30px;top:30px;display:flex;justify-content:space-around;align-items:flex-end;height:330px}
+.cast img{height:300px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.rep-row__face{object-position:50% 0}
+.report-scr{grid-template-columns:300px 1fr 290px}
+.rep-row__face{width:40px;height:40px}
+.rep-row{gap:8px}
+.rep-panel .rep-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;align-items:flex-start}
+
+/* answer review on the report */
+.review{display:grid;gap:10px}
+.review__row{display:grid;grid-template-columns:120px 1fr;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:var(--fs-small);line-height:1.4}
+.review__row img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+.review__row b{display:block;font-family:var(--font-head);font-size:var(--fs-body);color:var(--brand)}
+.review__row .tag{display:inline-block;font-weight:700;border-radius:var(--r-pill);padding:0 10px;background:var(--accent-100);color:#7a5200;margin-right:6px}
+.review__row .tag.is-ok{background:var(--ok-100);color:#14703c}
+
+/* ---------- story slide ---------- */
+.scene-scr{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;padding:14px}
+/* the picture keeps its own 3:2 shape, so nothing is cut off; the story sits beside it */
+.scene-card{margin:0;display:flex;align-items:stretch;gap:18px;width:1140px;max-width:100%;background:#fff;padding:14px;border-radius:24px;border:4px solid var(--zone);box-shadow:var(--sh-3)}
+.scene-card img{display:block;width:660px;height:440px;flex-shrink:0;border-radius:14px;object-fit:contain}
+.scene-card figcaption{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 10px}
+.scene-card p{font-family:var(--font-head);font-size:var(--fs-h1);line-height:1.35;color:var(--brand);text-align:center}
+.scene-card__play{position:static;margin:0;flex-shrink:0}

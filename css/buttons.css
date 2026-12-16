@@ -1,0 +1,42 @@
+/* ==========================================================
+   buttons.css – one look for every button: pink-to-coral
+   gradient, deeper pink base and a pale pink rim.
+   Loaded last, so it overrides the sample's purple buttons.
+   ========================================================== */
+#app{
+  --btn-grad:linear-gradient(35deg,#d2107c 0%,#ee2d73 45%,#ff6b5e 100%);
+  --btn-grad-hover:linear-gradient(35deg,#e0188a 0%,#ff3d80 45%,#ff7d6e 100%);
+  --btn-base:#b0006a;
+  --btn-rim:#ffd1e3;
+}
+#app .btn,
+#app .icon-btn,
+#app .talk__play{background:var(--btn-grad) border-box;border:3px solid var(--btn-rim);color:#fff;box-shadow:0 4px 0 var(--btn-base),0 6px 14px rgba(176,0,106,.28)}
+#app .btn{text-shadow:0 1px 2px rgba(120,0,70,.45)}
+#app .btn:hover:not(:disabled),
+#app .icon-btn:hover:not(:disabled),
+#app .talk__play:hover:not(:disabled){background:var(--btn-grad-hover) border-box;border-color:#fff}
+#app .btn:active:not(:disabled),
+#app .icon-btn:active:not(:disabled),
+#app .talk__play:active:not(:disabled){box-shadow:0 1px 0 var(--btn-base);transform:translateY(3px)}
+
+/* the small shine at the top left, as on the sample button */
+#app .btn{position:relative}
+#app .btn::before{content:"";position:absolute;left:14px;top:6px;width:16px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-25deg);pointer-events:none}
+#app .btn--sm::before{display:none}
+
+#app .actions #btnNext{box-shadow:0 5px 0 var(--btn-base),0 8px 20px rgba(176,0,106,.35)}
+#app .actions #btnNext.is-ready{animation:pinkPulse 1.8s ease-in-out infinite}
+#app .btn:disabled,
+#app .actions #btnNext:disabled{opacity:.45;box-shadow:0 4px 0 var(--btn-base)}
+#app .talk__play:disabled{opacity:.45}
+#app .talk__play{margin-top:-22px;width:44px;height:44px}
+#app .scene-card__play{margin:0}
+
+/* "press again to start over" must still stand apart */
+#app .icon-btn.is-armed{background:#c4122f;border-color:#fff}
+
+@keyframes pinkPulse{
+  0%,100%{box-shadow:0 5px 0 var(--btn-base),0 0 0 0 rgba(238,45,115,.55)}
+  50%{box-shadow:0 5px 0 var(--btn-base),0 0 0 11px rgba(238,45,115,0)}
+}
